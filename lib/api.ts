@@ -152,14 +152,8 @@ export async function startAudit(
   if (reportText) form.append("report_text", reportText);
   if (context) form.append("context", context);
 
-  const token = getStoredToken();
-  const headers: HeadersInit = token
-    ? { Authorization: `Bearer ${token}` }
-    : {};
-
-  const res = await fetch(`${API_URL}/api/v1/audit`, {
+    const res = await fetch(`${API_URL}/api/v1/audit`, {
     method: "POST",
-    headers,
     body: form,
   });
 
